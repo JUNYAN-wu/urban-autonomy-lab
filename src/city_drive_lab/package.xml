@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>city_drive_lab</name>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <description>Urban road routing and kinematic Ackermann navigation in Gazebo Classic.</description>
   <maintainer email="JUNYAN-wu@users.noreply.github.com">JUNYAN-wu</maintainer>
   <license>Apache-2.0</license>

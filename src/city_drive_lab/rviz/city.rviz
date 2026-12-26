@@ -26,18 +26,18 @@ Visualization Manager:
       Name: Planned route
       Enabled: true
       Color: 255; 176; 45
-      Line Style: Lines
-      Line Width: 0.12
+      Line Style: Billboards
+      Line Width: 0.40
       Topic:
-        Value: /global_path
+        Value: /planned_path_viz
         Durability Policy: Transient Local
         Reliability Policy: Reliable
     - Class: rviz_default_plugins/Path
       Name: Driven trail
       Enabled: true
       Color: 35; 205; 255
-      Line Style: Lines
-      Line Width: 0.08
+      Line Style: Billboards
+      Line Width: 0.18
       Topic:
         Value: /driven_path
         Durability Policy: Transient Local
@@ -53,9 +53,9 @@ Visualization Manager:
     Current:
       Class: rviz_default_plugins/TopDownOrtho
       Name: Top down
-      Scale: 7
-      X: -10
-      Y: -10
+      Scale: 2.5
+      X: -40
+      Y: 0
       Angle: 0
 Window Geometry:
   Width: 1200

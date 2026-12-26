@@ -12,27 +12,29 @@ from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import Twist, PoseStamped
 from nav_msgs.msg import Odometry, Path as PathMsg
 from std_msgs.msg import String
-from .routing import RoadNetwork, obstacles_from_world, project, point_at, lengths, distance, pursuit
+from .routing import (RoadNetwork, obstacles_from_world, pedestrian_positions, stop_positions,
+                      project, point_at, lengths, distance, pursuit, speed_profile)
 
 
 class Navigator(Node):
     def __init__(self):
         super().__init__("city_navigator")
         self.declare_parameter("auto_goal", True)
-        self.declare_parameter("goal_x", -28.25)
-        self.declare_parameter("goal_y", 12.0)
-        self.declare_parameter("speed", 2.0)
-        self.declare_parameter("lookahead", 2.5)
-        self.declare_parameter("timeout", 180.0)
+        self.declare_parameter("goal_x", -30.0)
+        self.declare_parameter("goal_y", 8.25)
+        self.declare_parameter("speed", 5.0)
+        self.declare_parameter("lookahead", 3.0)
+        self.declare_parameter("timeout", 300.0)
         self.declare_parameter("output_dir", "~/city_drive_results")
         self.param = lambda k: self.get_parameter(k).value
         self.speed = float(self.param("speed"))
         self.lookahead = float(self.param("lookahead"))
         self.timeout = float(self.param("timeout"))
-        if not 0 < self.speed <= 3 or self.lookahead <= 0 or self.timeout <= 0:
+        if not 0 < self.speed <= 8 or self.lookahead <= 0 or self.timeout <= 0:
             raise ValueError("Invalid speed, lookahead or timeout")
         world = Path(get_package_share_directory("city_drive_lab")) / "worlds/city_block_3x3.world"
         self.network = RoadNetwork(obstacles_from_world(world))
+        self.pedestrians = pedestrian_positions(world)
         self.cmd = self.create_publisher(Twist, "/cmd_vel", 10)
         self.path_pub = self.create_publisher(PathMsg, "/global_path",
             QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
@@ -42,6 +44,9 @@ class Navigator(Node):
         self.timer = self.create_timer(0.05, self.tick)
         self.pose = None
         self.odom_time = None
+        self.measured_speed = 0.0
+        self.stops = []
+        self.stop_since = None
         self.path = None
         self.index = 0
         self.start_time = None
@@ -62,6 +67,7 @@ class Navigator(Node):
         p, q = msg.pose.pose.position, msg.pose.pose.orientation
         yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
         self.pose = (p.x, p.y, yaw)
+        self.measured_speed = abs(msg.twist.twist.linear.x)
         self.odom_time = self.now_s()
 
     def on_goal(self, msg):
@@ -78,6 +84,10 @@ class Navigator(Node):
         if self.path is not None:
             self.finish(False, "replaced")
         self.stop()
+        empty = PathMsg()
+        empty.header.frame_id = "map"
+        empty.header.stamp = self.get_clock().now().to_msg()
+        self.path_pub.publish(empty)
         if not all(math.isfinite(v) for v in (x, y)):
             self.set_status("Goal rejected: invalid coordinates")
             return
@@ -87,6 +97,9 @@ class Navigator(Node):
             self.set_status("Planning failed: " + str(exc))
             return
         self.path, self.arc = path, lengths(path)
+        self.limits = speed_profile(path, self.speed)
+        self.stops = stop_positions(path)
+        self.stop_since = None
         self.index = 0
         self.samples = []
         self.start_time = self.now_s()
@@ -126,8 +139,25 @@ class Navigator(Node):
         if elapsed > self.timeout:
             self.finish(False, "timeout")
             return
-        target = point_at(self.path, progress+self.lookahead)
-        speed = min(self.speed, max(0.25, (self.arc[-1]-progress)*0.8))
+        speed = min(self.limits[self.index], max(0.25, (self.arc[-1]-progress)*0.8))
+        # All approaches are signed as stop-controlled. Wait at the bar before
+        # entering the junction, with the front of the car behind the line.
+        if self.stops:
+            remaining = self.stops[0]-progress
+            if remaining <= 0.22:
+                self.stop()
+                if self.measured_speed < 0.05:
+                    if self.stop_since is None:
+                        self.stop_since = now
+                    elif now-self.stop_since >= 1.0:
+                        self.stops.pop(0)
+                        self.stop_since = None
+                return
+            speed = min(speed, math.sqrt(2*0.9*remaining))
+        if any(distance((x, y), p) < 10.0 for p in self.pedestrians):
+            speed = min(speed, 1.5)
+        lookahead = min(self.lookahead, 1.6) if self.limits[self.index] < 2.8 else self.lookahead
+        target = point_at(self.path, progress+lookahead)
         angular = pursuit(x,y,yaw,target,speed)
         # Reduce speed in turns while retaining the requested curvature.
         curvature = angular/speed

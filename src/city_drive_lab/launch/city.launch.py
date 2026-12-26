@@ -20,12 +20,12 @@ def generate_launch_description():
             DeclareLaunchArgument("navigate", default_value="true"),
             DeclareLaunchArgument("visualize", default_value="true"),
             DeclareLaunchArgument("rviz", default_value="false"),
-            DeclareLaunchArgument("lookahead", default_value="2.5"),
+            DeclareLaunchArgument("lookahead", default_value="3.0"),
             DeclareLaunchArgument("output_dir", default_value="~/city_drive_results"),
             DeclareLaunchArgument("auto_goal", default_value="true"),
-            DeclareLaunchArgument("goal_x", default_value="-28.25"),
-            DeclareLaunchArgument("goal_y", default_value="12.0"),
-            DeclareLaunchArgument("speed", default_value="2.0")]
+            DeclareLaunchArgument("goal_x", default_value="-30.0"),
+            DeclareLaunchArgument("goal_y", default_value="8.25"),
+            DeclareLaunchArgument("speed", default_value="5.0")]
     return LaunchDescription(args + [
         SetEnvironmentVariable("GAZEBO_PLUGIN_PATH", plugin_path),
         IncludeLaunchDescription(
@@ -36,7 +36,8 @@ def generate_launch_description():
             condition=IfCondition(LaunchConfiguration("gui"))),
         Node(package="gazebo_ros", executable="spawn_entity.py",
              arguments=["-entity","urban_car","-file",str(share / "models/car.sdf"),
-                        "-x","-42","-y","-31.75","-z","0.02","-timeout","60"],
+                        "-x","-144.827812","-y","-6.393149","-Y","0.677608751",
+                        "-z","0.02","-timeout","60"],
              output="screen"),
         Node(package="tf2_ros", executable="static_transform_publisher",
              arguments=["0","0","0","0","0","0","map","odom"]),

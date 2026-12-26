@@ -48,7 +48,7 @@ class BicyclePlugin : public gazebo::ModelPlugin {
     {
       std::lock_guard<std::mutex> lock(mutex_);
       const bool fresh = std::chrono::steady_clock::now() - received_ < std::chrono::milliseconds(700);
-      v = fresh ? std::clamp(requested_v_, -1.0, 3.0) : 0.0;
+      v = fresh ? std::clamp(requested_v_, -1.0, 8.0) : 0.0;
       w = fresh ? requested_w_ : 0.0;
     }
     const double desired_steer = std::abs(v) > 0.05
@@ -87,7 +87,7 @@ class BicyclePlugin : public gazebo::ModelPlugin {
     tf_->sendTransform(transform);
   }
 
-  static constexpr double wheelbase_ = 0.53;
+  static constexpr double wheelbase_ = 2.65;
   static constexpr double max_steer_ = 0.55;
   gazebo::physics::ModelPtr model_;
   gazebo::event::ConnectionPtr update_;

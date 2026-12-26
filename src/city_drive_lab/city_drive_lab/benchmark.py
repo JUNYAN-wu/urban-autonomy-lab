@@ -126,8 +126,8 @@ def main():
     parser.add_argument("--scenarios", type=Path, default=default)
     parser.add_argument("--only", help="Run one named scenario")
     parser.add_argument("--repeat", type=int, default=1)
-    parser.add_argument("--speed", type=float, default=2.0)
-    parser.add_argument("--lookahead", type=float, default=2.5)
+    parser.add_argument("--speed", type=float, default=5.0)
+    parser.add_argument("--lookahead", type=float, default=3.0)
     parser.add_argument("--timeout", type=float, default=240, help="Wall seconds per run")
     parser.add_argument("--domain", type=int, default=82)
     parser.add_argument("--gazebo-port", type=int, default=11382)
@@ -139,7 +139,7 @@ def main():
     names = [s["name"] for s in scenarios]
     if (not names or len(set(names)) != len(names)
             or any(not re.fullmatch(r"[a-zA-Z0-9_-]+", n) for n in names)
-            or args.repeat < 1 or args.timeout <= 0 or not 0 < args.speed <= 3
+            or args.repeat < 1 or args.timeout <= 0 or not 0 < args.speed <= 8
             or args.lookahead <= 0 or not 0 <= args.domain <= 232
             or not 1024 <= args.gazebo_port <= 65535):
         parser.error("Invalid scenarios or benchmark parameters")
