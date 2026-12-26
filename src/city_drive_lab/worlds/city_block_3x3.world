@@ -1,0 +1,2708 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="city_block_3x3">
+    <scene><ambient>0.55 0.55 0.55 1</ambient><background>0.65 0.68 0.72 1</background><shadows>0</shadows></scene>
+    <light name="sun" type="directional"><cast_shadows>0</cast_shadows><pose>0 0 25 0 -0.35 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse><direction>-0.3 0.2 -1</direction></light>
+    <physics name="default" type="ode" default="1">
+      <max_step_size>0.005</max_step_size><real_time_factor>1</real_time_factor>
+      <real_time_update_rate>200</real_time_update_rate></physics>
+    <physics name="fast" type="ode" default="0">
+      <max_step_size>0.01</max_step_size><real_time_factor>3</real_time_factor>
+      <real_time_update_rate>200</real_time_update_rate></physics>
+    <gravity>0 0 -9.8</gravity>
+    <model name="ground_plane"><static>true</static><link name="link">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>300 300</size></plane></geometry></collision>
+      <visual name="v"><geometry><plane><normal>0 0 1</normal><size>300 300</size></plane></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material>
+      </visual></link></model>
+    <model name='road_ew_-30'>
+      <static>true</static><pose>0 -30.0 0.01 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>116.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>116.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='road_ew_0'>
+      <static>true</static><pose>0 0.0 0.01 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>116.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>116.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='road_ew_30'>
+      <static>true</static><pose>0 30.0 0.01 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>116.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>116.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='road_ns_-30'>
+      <static>true</static><pose>-30.0 0 0.01 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 116.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 116.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='road_ns_0'>
+      <static>true</static><pose>0.0 0 0.01 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 116.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 116.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='road_ns_30'>
+      <static>true</static><pose>30.0 0 0.01 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 116.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 116.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_-30_-30'>
+      <static>true</static><pose>-30.0 -30.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_-30_0'>
+      <static>true</static><pose>-30.0 0.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_-30_30'>
+      <static>true</static><pose>-30.0 30.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_0_-30'>
+      <static>true</static><pose>0.0 -30.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_0_0'>
+      <static>true</static><pose>0.0 0.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_0_30'>
+      <static>true</static><pose>0.0 30.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_30_-30'>
+      <static>true</static><pose>30.0 -30.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_30_0'>
+      <static>true</static><pose>30.0 0.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='inter_30_30'>
+      <static>true</static><pose>30.0 30.0 0.012 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>7.0 7.0 0.02</size></box></geometry>
+          <material><ambient>0.22 0.22 0.22 1</ambient><diffuse>0.26 0.26 0.26 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>7.0 7.0 0.02</size></box></geometry></collision>
+      </link>
+    </model>    <model name='ew_e_lo_-30_0'>
+      <static>true</static><pose>-46.25 -33.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_-30_0'>
+      <static>true</static><pose>-46.25 -30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_-30_0'>
+      <static>true</static><pose>-46.25 -30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_-30_0'>
+      <static>true</static><pose>-46.25 -26.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_0'>
+      <static>true</static><pose>-56.5 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_1'>
+      <static>true</static><pose>-56.5 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_2'>
+      <static>true</static><pose>-53.5 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_3'>
+      <static>true</static><pose>-53.5 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_4'>
+      <static>true</static><pose>-50.5 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_5'>
+      <static>true</static><pose>-50.5 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_6'>
+      <static>true</static><pose>-47.5 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_7'>
+      <static>true</static><pose>-47.5 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_8'>
+      <static>true</static><pose>-44.5 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_9'>
+      <static>true</static><pose>-44.5 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_10'>
+      <static>true</static><pose>-41.5 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_11'>
+      <static>true</static><pose>-41.5 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_12'>
+      <static>true</static><pose>-38.5 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_13'>
+      <static>true</static><pose>-38.5 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_-30_1'>
+      <static>true</static><pose>-15.0 -33.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_-30_1'>
+      <static>true</static><pose>-15.0 -30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_-30_1'>
+      <static>true</static><pose>-15.0 -30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_-30_1'>
+      <static>true</static><pose>-15.0 -26.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_14'>
+      <static>true</static><pose>-24.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_15'>
+      <static>true</static><pose>-24.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_16'>
+      <static>true</static><pose>-21.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_17'>
+      <static>true</static><pose>-21.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_18'>
+      <static>true</static><pose>-18.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_19'>
+      <static>true</static><pose>-18.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_20'>
+      <static>true</static><pose>-15.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_21'>
+      <static>true</static><pose>-15.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_22'>
+      <static>true</static><pose>-12.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_23'>
+      <static>true</static><pose>-12.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_24'>
+      <static>true</static><pose>-9.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_25'>
+      <static>true</static><pose>-9.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_26'>
+      <static>true</static><pose>-6.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_27'>
+      <static>true</static><pose>-6.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_-30_2'>
+      <static>true</static><pose>15.0 -33.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_-30_2'>
+      <static>true</static><pose>15.0 -30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_-30_2'>
+      <static>true</static><pose>15.0 -30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_-30_2'>
+      <static>true</static><pose>15.0 -26.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_28'>
+      <static>true</static><pose>6.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_29'>
+      <static>true</static><pose>6.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_30'>
+      <static>true</static><pose>9.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_31'>
+      <static>true</static><pose>9.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_32'>
+      <static>true</static><pose>12.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_33'>
+      <static>true</static><pose>12.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_34'>
+      <static>true</static><pose>15.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_35'>
+      <static>true</static><pose>15.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_36'>
+      <static>true</static><pose>18.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_37'>
+      <static>true</static><pose>18.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_38'>
+      <static>true</static><pose>21.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_39'>
+      <static>true</static><pose>21.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_40'>
+      <static>true</static><pose>24.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_41'>
+      <static>true</static><pose>24.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_-30_3'>
+      <static>true</static><pose>46.25 -33.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_-30_3'>
+      <static>true</static><pose>46.25 -30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_-30_3'>
+      <static>true</static><pose>46.25 -30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_-30_3'>
+      <static>true</static><pose>46.25 -26.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_42'>
+      <static>true</static><pose>36.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_43'>
+      <static>true</static><pose>36.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_44'>
+      <static>true</static><pose>39.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_45'>
+      <static>true</static><pose>39.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_46'>
+      <static>true</static><pose>42.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_47'>
+      <static>true</static><pose>42.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_48'>
+      <static>true</static><pose>45.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_49'>
+      <static>true</static><pose>45.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_50'>
+      <static>true</static><pose>48.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_51'>
+      <static>true</static><pose>48.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_52'>
+      <static>true</static><pose>51.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_53'>
+      <static>true</static><pose>51.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_-30_54'>
+      <static>true</static><pose>54.0 -31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_-30_55'>
+      <static>true</static><pose>54.0 -28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_-30_0'>
+      <static>true</static><pose>-46.25 -30.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_-30_1'>
+      <static>true</static><pose>-15.0 -30.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_-30_2'>
+      <static>true</static><pose>15.0 -30.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_-30_3'>
+      <static>true</static><pose>46.25 -30.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_0_0'>
+      <static>true</static><pose>-46.25 -3.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_0_0'>
+      <static>true</static><pose>-46.25 0.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_0_0'>
+      <static>true</static><pose>-46.25 0.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_0_0'>
+      <static>true</static><pose>-46.25 3.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_56'>
+      <static>true</static><pose>-56.5 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_57'>
+      <static>true</static><pose>-56.5 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_58'>
+      <static>true</static><pose>-53.5 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_59'>
+      <static>true</static><pose>-53.5 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_60'>
+      <static>true</static><pose>-50.5 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_61'>
+      <static>true</static><pose>-50.5 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_62'>
+      <static>true</static><pose>-47.5 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_63'>
+      <static>true</static><pose>-47.5 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_64'>
+      <static>true</static><pose>-44.5 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_65'>
+      <static>true</static><pose>-44.5 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_66'>
+      <static>true</static><pose>-41.5 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_67'>
+      <static>true</static><pose>-41.5 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_68'>
+      <static>true</static><pose>-38.5 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_69'>
+      <static>true</static><pose>-38.5 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_0_1'>
+      <static>true</static><pose>-15.0 -3.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_0_1'>
+      <static>true</static><pose>-15.0 0.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_0_1'>
+      <static>true</static><pose>-15.0 0.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_0_1'>
+      <static>true</static><pose>-15.0 3.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_70'>
+      <static>true</static><pose>-24.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_71'>
+      <static>true</static><pose>-24.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_72'>
+      <static>true</static><pose>-21.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_73'>
+      <static>true</static><pose>-21.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_74'>
+      <static>true</static><pose>-18.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_75'>
+      <static>true</static><pose>-18.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_76'>
+      <static>true</static><pose>-15.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_77'>
+      <static>true</static><pose>-15.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_78'>
+      <static>true</static><pose>-12.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_79'>
+      <static>true</static><pose>-12.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_80'>
+      <static>true</static><pose>-9.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_81'>
+      <static>true</static><pose>-9.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_82'>
+      <static>true</static><pose>-6.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_83'>
+      <static>true</static><pose>-6.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_0_2'>
+      <static>true</static><pose>15.0 -3.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_0_2'>
+      <static>true</static><pose>15.0 0.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_0_2'>
+      <static>true</static><pose>15.0 0.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_0_2'>
+      <static>true</static><pose>15.0 3.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_84'>
+      <static>true</static><pose>6.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_85'>
+      <static>true</static><pose>6.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_86'>
+      <static>true</static><pose>9.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_87'>
+      <static>true</static><pose>9.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_88'>
+      <static>true</static><pose>12.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_89'>
+      <static>true</static><pose>12.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_90'>
+      <static>true</static><pose>15.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_91'>
+      <static>true</static><pose>15.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_92'>
+      <static>true</static><pose>18.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_93'>
+      <static>true</static><pose>18.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_94'>
+      <static>true</static><pose>21.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_95'>
+      <static>true</static><pose>21.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_96'>
+      <static>true</static><pose>24.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_97'>
+      <static>true</static><pose>24.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_0_3'>
+      <static>true</static><pose>46.25 -3.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_0_3'>
+      <static>true</static><pose>46.25 0.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_0_3'>
+      <static>true</static><pose>46.25 0.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_0_3'>
+      <static>true</static><pose>46.25 3.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_98'>
+      <static>true</static><pose>36.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_99'>
+      <static>true</static><pose>36.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_100'>
+      <static>true</static><pose>39.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_101'>
+      <static>true</static><pose>39.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_102'>
+      <static>true</static><pose>42.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_103'>
+      <static>true</static><pose>42.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_104'>
+      <static>true</static><pose>45.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_105'>
+      <static>true</static><pose>45.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_106'>
+      <static>true</static><pose>48.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_107'>
+      <static>true</static><pose>48.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_108'>
+      <static>true</static><pose>51.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_109'>
+      <static>true</static><pose>51.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_0_110'>
+      <static>true</static><pose>54.0 -1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_0_111'>
+      <static>true</static><pose>54.0 1.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_0_0'>
+      <static>true</static><pose>-46.25 0.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_0_1'>
+      <static>true</static><pose>-15.0 0.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_0_2'>
+      <static>true</static><pose>15.0 0.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_0_3'>
+      <static>true</static><pose>46.25 0.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_30_0'>
+      <static>true</static><pose>-46.25 26.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_30_0'>
+      <static>true</static><pose>-46.25 30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_30_0'>
+      <static>true</static><pose>-46.25 30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_30_0'>
+      <static>true</static><pose>-46.25 33.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_112'>
+      <static>true</static><pose>-56.5 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_113'>
+      <static>true</static><pose>-56.5 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_114'>
+      <static>true</static><pose>-53.5 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_115'>
+      <static>true</static><pose>-53.5 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_116'>
+      <static>true</static><pose>-50.5 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_117'>
+      <static>true</static><pose>-50.5 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_118'>
+      <static>true</static><pose>-47.5 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_119'>
+      <static>true</static><pose>-47.5 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_120'>
+      <static>true</static><pose>-44.5 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_121'>
+      <static>true</static><pose>-44.5 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_122'>
+      <static>true</static><pose>-41.5 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_123'>
+      <static>true</static><pose>-41.5 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_124'>
+      <static>true</static><pose>-38.5 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_125'>
+      <static>true</static><pose>-38.5 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_30_1'>
+      <static>true</static><pose>-15.0 26.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_30_1'>
+      <static>true</static><pose>-15.0 30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_30_1'>
+      <static>true</static><pose>-15.0 30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_30_1'>
+      <static>true</static><pose>-15.0 33.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_126'>
+      <static>true</static><pose>-24.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_127'>
+      <static>true</static><pose>-24.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_128'>
+      <static>true</static><pose>-21.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_129'>
+      <static>true</static><pose>-21.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_130'>
+      <static>true</static><pose>-18.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_131'>
+      <static>true</static><pose>-18.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_132'>
+      <static>true</static><pose>-15.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_133'>
+      <static>true</static><pose>-15.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_134'>
+      <static>true</static><pose>-12.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_135'>
+      <static>true</static><pose>-12.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_136'>
+      <static>true</static><pose>-9.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_137'>
+      <static>true</static><pose>-9.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_138'>
+      <static>true</static><pose>-6.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_139'>
+      <static>true</static><pose>-6.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_30_2'>
+      <static>true</static><pose>15.0 26.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_30_2'>
+      <static>true</static><pose>15.0 30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_30_2'>
+      <static>true</static><pose>15.0 30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_30_2'>
+      <static>true</static><pose>15.0 33.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_140'>
+      <static>true</static><pose>6.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_141'>
+      <static>true</static><pose>6.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_142'>
+      <static>true</static><pose>9.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_143'>
+      <static>true</static><pose>9.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_144'>
+      <static>true</static><pose>12.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_145'>
+      <static>true</static><pose>12.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_146'>
+      <static>true</static><pose>15.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_147'>
+      <static>true</static><pose>15.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_148'>
+      <static>true</static><pose>18.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_149'>
+      <static>true</static><pose>18.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_150'>
+      <static>true</static><pose>21.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_151'>
+      <static>true</static><pose>21.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_152'>
+      <static>true</static><pose>24.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_153'>
+      <static>true</static><pose>24.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_lo_30_3'>
+      <static>true</static><pose>46.25 26.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_e_hi_30_3'>
+      <static>true</static><pose>46.25 30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_lo_30_3'>
+      <static>true</static><pose>46.25 30.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_w_hi_30_3'>
+      <static>true</static><pose>46.25 33.5 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.14 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_154'>
+      <static>true</static><pose>36.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_155'>
+      <static>true</static><pose>36.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_156'>
+      <static>true</static><pose>39.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_157'>
+      <static>true</static><pose>39.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_158'>
+      <static>true</static><pose>42.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_159'>
+      <static>true</static><pose>42.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_160'>
+      <static>true</static><pose>45.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_161'>
+      <static>true</static><pose>45.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_162'>
+      <static>true</static><pose>48.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_163'>
+      <static>true</static><pose>48.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_164'>
+      <static>true</static><pose>51.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_165'>
+      <static>true</static><pose>51.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_de_30_166'>
+      <static>true</static><pose>54.0 28.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_dw_30_167'>
+      <static>true</static><pose>54.0 31.75 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>1.2 0.1 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_30_0'>
+      <static>true</static><pose>-46.25 30.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_30_1'>
+      <static>true</static><pose>-15.0 30.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_30_2'>
+      <static>true</static><pose>15.0 30.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>21.0 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ew_mid_30_3'>
+      <static>true</static><pose>46.25 30.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>23.5 0.12 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_-30_0'>
+      <static>true</static><pose>-30.0 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_-30_0'>
+      <static>true</static><pose>-26.5 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_-30_0'>
+      <static>true</static><pose>-33.5 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_-30_0'>
+      <static>true</static><pose>-30.0 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_168'>
+      <static>true</static><pose>-28.25 -56.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_169'>
+      <static>true</static><pose>-31.75 -56.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_170'>
+      <static>true</static><pose>-28.25 -53.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_171'>
+      <static>true</static><pose>-31.75 -53.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_172'>
+      <static>true</static><pose>-28.25 -50.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_173'>
+      <static>true</static><pose>-31.75 -50.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_174'>
+      <static>true</static><pose>-28.25 -47.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_175'>
+      <static>true</static><pose>-31.75 -47.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_176'>
+      <static>true</static><pose>-28.25 -44.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_177'>
+      <static>true</static><pose>-31.75 -44.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_178'>
+      <static>true</static><pose>-28.25 -41.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_179'>
+      <static>true</static><pose>-31.75 -41.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_180'>
+      <static>true</static><pose>-28.25 -38.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_181'>
+      <static>true</static><pose>-31.75 -38.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_-30_1'>
+      <static>true</static><pose>-30.0 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_-30_1'>
+      <static>true</static><pose>-26.5 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_-30_1'>
+      <static>true</static><pose>-33.5 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_-30_1'>
+      <static>true</static><pose>-30.0 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_182'>
+      <static>true</static><pose>-28.25 -24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_183'>
+      <static>true</static><pose>-31.75 -24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_184'>
+      <static>true</static><pose>-28.25 -21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_185'>
+      <static>true</static><pose>-31.75 -21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_186'>
+      <static>true</static><pose>-28.25 -18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_187'>
+      <static>true</static><pose>-31.75 -18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_188'>
+      <static>true</static><pose>-28.25 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_189'>
+      <static>true</static><pose>-31.75 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_190'>
+      <static>true</static><pose>-28.25 -12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_191'>
+      <static>true</static><pose>-31.75 -12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_192'>
+      <static>true</static><pose>-28.25 -9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_193'>
+      <static>true</static><pose>-31.75 -9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_194'>
+      <static>true</static><pose>-28.25 -6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_195'>
+      <static>true</static><pose>-31.75 -6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_-30_2'>
+      <static>true</static><pose>-30.0 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_-30_2'>
+      <static>true</static><pose>-26.5 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_-30_2'>
+      <static>true</static><pose>-33.5 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_-30_2'>
+      <static>true</static><pose>-30.0 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_196'>
+      <static>true</static><pose>-28.25 6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_197'>
+      <static>true</static><pose>-31.75 6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_198'>
+      <static>true</static><pose>-28.25 9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_199'>
+      <static>true</static><pose>-31.75 9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_200'>
+      <static>true</static><pose>-28.25 12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_201'>
+      <static>true</static><pose>-31.75 12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_202'>
+      <static>true</static><pose>-28.25 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_203'>
+      <static>true</static><pose>-31.75 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_204'>
+      <static>true</static><pose>-28.25 18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_205'>
+      <static>true</static><pose>-31.75 18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_206'>
+      <static>true</static><pose>-28.25 21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_207'>
+      <static>true</static><pose>-31.75 21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_208'>
+      <static>true</static><pose>-28.25 24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_209'>
+      <static>true</static><pose>-31.75 24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_-30_3'>
+      <static>true</static><pose>-30.0 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_-30_3'>
+      <static>true</static><pose>-26.5 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_-30_3'>
+      <static>true</static><pose>-33.5 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_-30_3'>
+      <static>true</static><pose>-30.0 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_210'>
+      <static>true</static><pose>-28.25 36.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_211'>
+      <static>true</static><pose>-31.75 36.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_212'>
+      <static>true</static><pose>-28.25 39.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_213'>
+      <static>true</static><pose>-31.75 39.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_214'>
+      <static>true</static><pose>-28.25 42.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_215'>
+      <static>true</static><pose>-31.75 42.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_216'>
+      <static>true</static><pose>-28.25 45.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_217'>
+      <static>true</static><pose>-31.75 45.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_218'>
+      <static>true</static><pose>-28.25 48.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_219'>
+      <static>true</static><pose>-31.75 48.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_220'>
+      <static>true</static><pose>-28.25 51.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_221'>
+      <static>true</static><pose>-31.75 51.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_-30_222'>
+      <static>true</static><pose>-28.25 54.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_-30_223'>
+      <static>true</static><pose>-31.75 54.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_-30_0'>
+      <static>true</static><pose>-30.0 -46.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 23.5 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_-30_1'>
+      <static>true</static><pose>-30.0 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 21.0 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_-30_2'>
+      <static>true</static><pose>-30.0 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 21.0 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_-30_3'>
+      <static>true</static><pose>-30.0 46.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 23.5 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_0_0'>
+      <static>true</static><pose>0.0 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_0_0'>
+      <static>true</static><pose>3.5 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_0_0'>
+      <static>true</static><pose>-3.5 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_0_0'>
+      <static>true</static><pose>0.0 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_224'>
+      <static>true</static><pose>1.75 -56.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_225'>
+      <static>true</static><pose>-1.75 -56.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_226'>
+      <static>true</static><pose>1.75 -53.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_227'>
+      <static>true</static><pose>-1.75 -53.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_228'>
+      <static>true</static><pose>1.75 -50.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_229'>
+      <static>true</static><pose>-1.75 -50.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_230'>
+      <static>true</static><pose>1.75 -47.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_231'>
+      <static>true</static><pose>-1.75 -47.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_232'>
+      <static>true</static><pose>1.75 -44.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_233'>
+      <static>true</static><pose>-1.75 -44.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_234'>
+      <static>true</static><pose>1.75 -41.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_235'>
+      <static>true</static><pose>-1.75 -41.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_236'>
+      <static>true</static><pose>1.75 -38.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_237'>
+      <static>true</static><pose>-1.75 -38.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_0_1'>
+      <static>true</static><pose>0.0 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_0_1'>
+      <static>true</static><pose>3.5 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_0_1'>
+      <static>true</static><pose>-3.5 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_0_1'>
+      <static>true</static><pose>0.0 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_238'>
+      <static>true</static><pose>1.75 -24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_239'>
+      <static>true</static><pose>-1.75 -24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_240'>
+      <static>true</static><pose>1.75 -21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_241'>
+      <static>true</static><pose>-1.75 -21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_242'>
+      <static>true</static><pose>1.75 -18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_243'>
+      <static>true</static><pose>-1.75 -18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_244'>
+      <static>true</static><pose>1.75 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_245'>
+      <static>true</static><pose>-1.75 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_246'>
+      <static>true</static><pose>1.75 -12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_247'>
+      <static>true</static><pose>-1.75 -12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_248'>
+      <static>true</static><pose>1.75 -9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_249'>
+      <static>true</static><pose>-1.75 -9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_250'>
+      <static>true</static><pose>1.75 -6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_251'>
+      <static>true</static><pose>-1.75 -6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_0_2'>
+      <static>true</static><pose>0.0 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_0_2'>
+      <static>true</static><pose>3.5 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_0_2'>
+      <static>true</static><pose>-3.5 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_0_2'>
+      <static>true</static><pose>0.0 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_252'>
+      <static>true</static><pose>1.75 6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_253'>
+      <static>true</static><pose>-1.75 6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_254'>
+      <static>true</static><pose>1.75 9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_255'>
+      <static>true</static><pose>-1.75 9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_256'>
+      <static>true</static><pose>1.75 12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_257'>
+      <static>true</static><pose>-1.75 12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_258'>
+      <static>true</static><pose>1.75 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_259'>
+      <static>true</static><pose>-1.75 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_260'>
+      <static>true</static><pose>1.75 18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_261'>
+      <static>true</static><pose>-1.75 18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_262'>
+      <static>true</static><pose>1.75 21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_263'>
+      <static>true</static><pose>-1.75 21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_264'>
+      <static>true</static><pose>1.75 24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_265'>
+      <static>true</static><pose>-1.75 24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_0_3'>
+      <static>true</static><pose>0.0 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_0_3'>
+      <static>true</static><pose>3.5 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_0_3'>
+      <static>true</static><pose>-3.5 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_0_3'>
+      <static>true</static><pose>0.0 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_266'>
+      <static>true</static><pose>1.75 36.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_267'>
+      <static>true</static><pose>-1.75 36.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_268'>
+      <static>true</static><pose>1.75 39.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_269'>
+      <static>true</static><pose>-1.75 39.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_270'>
+      <static>true</static><pose>1.75 42.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_271'>
+      <static>true</static><pose>-1.75 42.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_272'>
+      <static>true</static><pose>1.75 45.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_273'>
+      <static>true</static><pose>-1.75 45.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_274'>
+      <static>true</static><pose>1.75 48.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_275'>
+      <static>true</static><pose>-1.75 48.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_276'>
+      <static>true</static><pose>1.75 51.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_277'>
+      <static>true</static><pose>-1.75 51.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_0_278'>
+      <static>true</static><pose>1.75 54.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_0_279'>
+      <static>true</static><pose>-1.75 54.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_0_0'>
+      <static>true</static><pose>0.0 -46.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 23.5 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_0_1'>
+      <static>true</static><pose>0.0 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 21.0 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_0_2'>
+      <static>true</static><pose>0.0 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 21.0 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_0_3'>
+      <static>true</static><pose>0.0 46.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 23.5 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_30_0'>
+      <static>true</static><pose>30.0 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_30_0'>
+      <static>true</static><pose>33.5 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_30_0'>
+      <static>true</static><pose>26.5 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_30_0'>
+      <static>true</static><pose>30.0 -46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_280'>
+      <static>true</static><pose>31.75 -56.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_281'>
+      <static>true</static><pose>28.25 -56.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_282'>
+      <static>true</static><pose>31.75 -53.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_283'>
+      <static>true</static><pose>28.25 -53.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_284'>
+      <static>true</static><pose>31.75 -50.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_285'>
+      <static>true</static><pose>28.25 -50.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_286'>
+      <static>true</static><pose>31.75 -47.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_287'>
+      <static>true</static><pose>28.25 -47.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_288'>
+      <static>true</static><pose>31.75 -44.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_289'>
+      <static>true</static><pose>28.25 -44.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_290'>
+      <static>true</static><pose>31.75 -41.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_291'>
+      <static>true</static><pose>28.25 -41.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_292'>
+      <static>true</static><pose>31.75 -38.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_293'>
+      <static>true</static><pose>28.25 -38.5 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_30_1'>
+      <static>true</static><pose>30.0 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_30_1'>
+      <static>true</static><pose>33.5 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_30_1'>
+      <static>true</static><pose>26.5 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_30_1'>
+      <static>true</static><pose>30.0 -15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_294'>
+      <static>true</static><pose>31.75 -24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_295'>
+      <static>true</static><pose>28.25 -24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_296'>
+      <static>true</static><pose>31.75 -21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_297'>
+      <static>true</static><pose>28.25 -21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_298'>
+      <static>true</static><pose>31.75 -18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_299'>
+      <static>true</static><pose>28.25 -18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_300'>
+      <static>true</static><pose>31.75 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_301'>
+      <static>true</static><pose>28.25 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_302'>
+      <static>true</static><pose>31.75 -12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_303'>
+      <static>true</static><pose>28.25 -12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_304'>
+      <static>true</static><pose>31.75 -9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_305'>
+      <static>true</static><pose>28.25 -9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_306'>
+      <static>true</static><pose>31.75 -6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_307'>
+      <static>true</static><pose>28.25 -6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_30_2'>
+      <static>true</static><pose>30.0 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_30_2'>
+      <static>true</static><pose>33.5 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_30_2'>
+      <static>true</static><pose>26.5 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_30_2'>
+      <static>true</static><pose>30.0 15.0 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 21.0 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_308'>
+      <static>true</static><pose>31.75 6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_309'>
+      <static>true</static><pose>28.25 6.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_310'>
+      <static>true</static><pose>31.75 9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_311'>
+      <static>true</static><pose>28.25 9.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_312'>
+      <static>true</static><pose>31.75 12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_313'>
+      <static>true</static><pose>28.25 12.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_314'>
+      <static>true</static><pose>31.75 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_315'>
+      <static>true</static><pose>28.25 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_316'>
+      <static>true</static><pose>31.75 18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_317'>
+      <static>true</static><pose>28.25 18.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_318'>
+      <static>true</static><pose>31.75 21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_319'>
+      <static>true</static><pose>28.25 21.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_320'>
+      <static>true</static><pose>31.75 24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_321'>
+      <static>true</static><pose>28.25 24.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_lo_30_3'>
+      <static>true</static><pose>30.0 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_n_hi_30_3'>
+      <static>true</static><pose>33.5 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_lo_30_3'>
+      <static>true</static><pose>26.5 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_s_hi_30_3'>
+      <static>true</static><pose>30.0 46.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.14 23.5 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_322'>
+      <static>true</static><pose>31.75 36.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_323'>
+      <static>true</static><pose>28.25 36.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_324'>
+      <static>true</static><pose>31.75 39.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_325'>
+      <static>true</static><pose>28.25 39.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_326'>
+      <static>true</static><pose>31.75 42.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_327'>
+      <static>true</static><pose>28.25 42.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_328'>
+      <static>true</static><pose>31.75 45.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_329'>
+      <static>true</static><pose>28.25 45.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_330'>
+      <static>true</static><pose>31.75 48.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_331'>
+      <static>true</static><pose>28.25 48.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_332'>
+      <static>true</static><pose>31.75 51.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_333'>
+      <static>true</static><pose>28.25 51.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_dn_30_334'>
+      <static>true</static><pose>31.75 54.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_ds_30_335'>
+      <static>true</static><pose>28.25 54.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.1 1.2 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_30_0'>
+      <static>true</static><pose>30.0 -46.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 23.5 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_30_1'>
+      <static>true</static><pose>30.0 -15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 21.0 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_30_2'>
+      <static>true</static><pose>30.0 15.0 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 21.0 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='ns_mid_30_3'>
+      <static>true</static><pose>30.0 46.25 0.027 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.12 23.5 0.01</size></box></geometry>
+        <material><ambient>0.9 0.75 0.1 1</ambient><diffuse>0.95 0.82 0.15 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_-30_-30'>
+      <static>true</static><pose>-33.9 -31.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_-30_-30'>
+      <static>true</static><pose>-26.1 -31.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_-30_-30'>
+      <static>true</static><pose>-28.25 -33.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_-30_-30'>
+      <static>true</static><pose>-28.25 -26.1 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_-30_0'>
+      <static>true</static><pose>-33.9 -1.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_-30_0'>
+      <static>true</static><pose>-26.1 -1.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_-30_0'>
+      <static>true</static><pose>-28.25 -3.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_-30_0'>
+      <static>true</static><pose>-28.25 3.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_-30_30'>
+      <static>true</static><pose>-33.9 28.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_-30_30'>
+      <static>true</static><pose>-26.1 28.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_-30_30'>
+      <static>true</static><pose>-28.25 26.1 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_-30_30'>
+      <static>true</static><pose>-28.25 33.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_0_-30'>
+      <static>true</static><pose>-3.9 -31.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_0_-30'>
+      <static>true</static><pose>3.9 -31.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_0_-30'>
+      <static>true</static><pose>1.75 -33.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_0_-30'>
+      <static>true</static><pose>1.75 -26.1 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_0_0'>
+      <static>true</static><pose>-3.9 -1.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_0_0'>
+      <static>true</static><pose>3.9 -1.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_0_0'>
+      <static>true</static><pose>1.75 -3.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_0_0'>
+      <static>true</static><pose>1.75 3.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_0_30'>
+      <static>true</static><pose>-3.9 28.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_0_30'>
+      <static>true</static><pose>3.9 28.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_0_30'>
+      <static>true</static><pose>1.75 26.1 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_0_30'>
+      <static>true</static><pose>1.75 33.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_30_-30'>
+      <static>true</static><pose>26.1 -31.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_30_-30'>
+      <static>true</static><pose>33.9 -31.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_30_-30'>
+      <static>true</static><pose>31.75 -33.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_30_-30'>
+      <static>true</static><pose>31.75 -26.1 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_30_0'>
+      <static>true</static><pose>26.1 -1.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_30_0'>
+      <static>true</static><pose>33.9 -1.75 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_30_0'>
+      <static>true</static><pose>31.75 -3.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_30_0'>
+      <static>true</static><pose>31.75 3.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_e_30_30'>
+      <static>true</static><pose>26.1 28.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_w_30_30'>
+      <static>true</static><pose>33.9 28.25 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>0.25 3.2 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_s_30_30'>
+      <static>true</static><pose>31.75 26.1 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='stop_n_30_30'>
+      <static>true</static><pose>31.75 33.9 0.026 0 0 0</pose>
+      <link name='link'><visual name='v'><geometry><box><size>3.2 0.25 0.012</size></box></geometry>
+        <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+      </visual></link>
+    </model>    <model name='b_-48_-48'>
+      <static>true</static><pose>-48 -48 3.0 0 0 -0.028186757626694023</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>10 9 6</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>10 9 6</size></box></geometry></collision>
+      </link>
+    </model>    <model name='b_-48_18'>
+      <static>true</static><pose>-48 18 3.5 0 0 -0.055864132172079695</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>11 10 7</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>11 10 7</size></box></geometry></collision>
+      </link>
+    </model>    <model name='b_-48_48'>
+      <static>true</static><pose>-48 48 4.0 0 0 0.024149515686376605</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>12 9 8</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>12 9 8</size></box></geometry></collision>
+      </link>
+    </model>    <model name='b_18_-48'>
+      <static>true</static><pose>18 -48 4.5 0 0 -0.06841019413319316</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>10 10 9</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>10 10 9</size></box></geometry></collision>
+      </link>
+    </model>    <model name='b_18_18'>
+      <static>true</static><pose>18 18 3.0 0 0 0.005741120689070275</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>11 9 6</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>11 9 6</size></box></geometry></collision>
+      </link>
+    </model>    <model name='b_18_48'>
+      <static>true</static><pose>18 48 3.5 0 0 -0.02148977329398631</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>12 10 7</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>12 10 7</size></box></geometry></collision>
+      </link>
+    </model>    <model name='b_48_-48'>
+      <static>true</static><pose>48 -48 4.0 0 0 -0.07072017203604691</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>10 9 8</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>10 9 8</size></box></geometry></collision>
+      </link>
+    </model>    <model name='b_48_18'>
+      <static>true</static><pose>48 18 4.5 0 0 0.001189717310307245</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>11 10 9</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>11 10 9</size></box></geometry></collision>
+      </link>
+    </model>    <model name='b_48_48'>
+      <static>true</static><pose>48 48 3.0 0 0 -0.07400069464928243</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>12 9 6</size></box></geometry>
+          <material><ambient>0.55 0.52 0.5 1</ambient><diffuse>0.6 0.57 0.55 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>12 9 6</size></box></geometry></collision>
+      </link>
+    </model>    <model name='obs_car_1'>
+      <static>true</static><pose>-5 -32.3 0.6 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>2.0 0.9 1.2</size></box></geometry>
+          <material><ambient>0.2 0.3 0.75 1</ambient><diffuse>0.2 0.3 0.75 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>2.0 0.9 1.2</size></box></geometry></collision>
+      </link>
+    </model>    <model name='obs_car_2'>
+      <static>true</static><pose>12 -32.5 0.55 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>1.9 0.85 1.1</size></box></geometry>
+          <material><ambient>0.75 0.2 0.15 1</ambient><diffuse>0.75 0.2 0.15 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>1.9 0.85 1.1</size></box></geometry></collision>
+      </link>
+    </model>    <model name='obs_ped'>
+      <static>true</static><pose>8 -28.5 0.85 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>0.5 0.5 1.7</size></box></geometry>
+          <material><ambient>0.9 0.7 0.2 1</ambient><diffuse>0.9 0.7 0.2 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>0.5 0.5 1.7</size></box></geometry></collision>
+      </link>
+    </model>    <model name='obs_barrel'>
+      <static>true</static><pose>25 -31.0 0.4 0 0 0</pose>
+      <link name='link'>
+        <visual name='v'><geometry><box><size>0.6 0.6 0.8</size></box></geometry>
+          <material><ambient>0.9 0.5 0.1 1</ambient><diffuse>0.9 0.5 0.1 1</diffuse></material>
+        </visual>
+        <collision name='c'><geometry><box><size>0.6 0.6 0.8</size></box></geometry></collision>
+      </link>
+    </model>
+
+
+    <gui><camera name='user_camera'><pose>-20 -45 35 0 0.5 0.9</pose><view_controller>orbit</view_controller></camera></gui>
+  </world>
+</sdf>

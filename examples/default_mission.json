@@ -1,0 +1,9 @@
+{
+  "reached": true,
+  "reason": "reached",
+  "duration_s": 28.5,
+  "rmse_m": 0.023777912388086693,
+  "max_error_m": 0.07519915660686749,
+  "samples": 571,
+  "route_length_m": 54.172438875798946
+}
