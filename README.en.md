@@ -18,3 +18,9 @@ The default mission completed in 28.5 simulated seconds with an odometry-based p
 Set `auto_goal:=false` to send `geometry_msgs/msg/PoseStamped` goals to `/goal_pose` in the map frame. Goal orientation is currently ignored. Results are saved under `~/city_drive_results/`.
 
 The model uses ideal kinematic motion and static obstacle boxes. Dynamic obstacle perception, tire dynamics and SLAM are outside the current scope. The street world was adapted from the previous `urban_nav` workspace.
+
+## RViz and benchmarks
+
+Launch RViz with the headless simulator using `ros2 launch city_drive_lab city.launch.py gui:=false rviz:=true`. The 2D Nav Goal tool sends goals in the map frame.
+
+Run `ros2 run city_drive_lab city_benchmark` for the three headless scenarios. Use `--repeat`, `--speed`, `--lookahead` or `--only` to customize runs. Reports are written under `~/city_drive_benchmarks/`. Means include successful runs only.

@@ -11,7 +11,7 @@
 ```bash
 sudo apt update
 sudo apt install ros-humble-gazebo-ros-pkgs ros-humble-gazebo-dev \
-  ros-humble-tf2-ros ros-humble-ament-cmake-pytest \
+  ros-humble-tf2-ros ros-humble-ament-cmake-pytest ros-humble-rviz2 \
   python3-colcon-common-extensions python3-pytest
 source /opt/ros/humble/setup.bash
 # 在仓库根目录构建
@@ -75,6 +75,38 @@ python3 tools/plot_mission.py examples/default_mission.csv \
   examples/default_mission.route.csv --output mission.svg
 ```
 
+## RViz 可视化
+
+```bash
+ros2 launch city_drive_lab city.launch.py gui:=false rviz:=true
+```
+
+RViz 显示城市道路、建筑、静态障碍、车辆、规划路径和实际轨迹。橙色为规划路径，青色为里程计轨迹。使用工具栏的 **2D Nav Goal** 在车道附近点击并拖动可发送新目标。当前规划只使用目标位置。
+
+如需同时打开 Gazebo，将 `gui` 设为 `true`。只运行后台仿真时可设置 `visualize:=false` 关闭可视化节点。
+
+## 自动化评估
+
+先构建并 source 工作区，在 Ubuntu 终端运行：
+
+```bash
+ros2 run city_drive_lab city_benchmark
+ros2 run city_drive_lab city_benchmark --repeat 2 --speed 1.5 --lookahead 2.5
+```
+
+评估器依次启动无图形仿真，默认包含直行、转弯和静态受阻绕行场景。每次运行生成轨迹、参考路径、指标和启动日志。汇总输出包含 `report.md`、`report.json`、`runs.csv`、`rmse.svg` 和 `config.json`，默认保存在 `~/city_drive_benchmarks/时间戳/`。
+
+```bash
+# 单独运行一个场景，输出目录必须尚不存在
+ros2 run city_drive_lab city_benchmark --only turn --output ~/turn_benchmark
+# 查看所有参数
+ros2 run city_drive_lab city_benchmark --help
+```
+
+成功率按全部运行次数计算，耗时和 RMSE 均值仅统计成功任务。规划失败、启动退出和墙钟超时会记录为失败。已验证的[三场景报告](examples/benchmark/report.md)每个场景运行一次，速度为 2.0 m/s，前视距离为 2.5 m。单次结果供复现参考，比较参数时建议增加重复次数。
+
+评估器默认使用 ROS 域 82 和 Gazebo 端口 11382，必要时通过 `--domain` 和 `--gazebo-port` 修改以避免与其他实例冲突。
+
 ## 测试
 
 ```bash
@@ -82,13 +114,16 @@ colcon test --packages-select city_drive_lab
 colcon test-result --verbose
 ```
 
-路网单元测试覆盖默认任务、静态障碍过滤、不可达目标和转向限幅。GitHub Actions 运行纯 Python 路网测试。Gazebo 端到端测试需要 ROS 仿真环境。
+单元测试覆盖路网规划、静态障碍过滤、绕行、不可达目标、转向限幅和评估汇总。GitHub Actions 运行纯 Python 路网测试。Gazebo 端到端测试需要 ROS 仿真环境。
 
 ## 目录与来源
 
 - `src/city_drive_lab/city_drive_lab/routing.py` 路网、投影与控制几何。
 - `src/city_drive_lab/city_drive_lab/navigator.py` ROS 目标处理、跟踪与记录。
 - `src/city_drive_lab/src/bicycle_plugin.cpp` Gazebo 运动学插件。
+- `src/city_drive_lab/city_drive_lab/visualization.py` RViz 话题发布。
+- `src/city_drive_lab/city_drive_lab/benchmark.py` 批量评估与报告。
+- `src/city_drive_lab/config/scenarios.json` 默认评估场景。
 - `src/city_drive_lab/worlds/` 街区场景。
 - `src/city_drive_lab/models/` 简化车辆模型。
 

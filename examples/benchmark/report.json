@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "straight": {
+      "runs": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_duration_s": 3.9000000000000004,
+      "mean_rmse_m": 1.4907970759903954e-17
+    },
+    "turn": {
+      "runs": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_duration_s": 16.5,
+      "mean_rmse_m": 0.030980947971967435
+    },
+    "blocked_detour": {
+      "runs": 1,
+      "successes": 1,
+      "success_rate": 1.0,
+      "mean_duration_s": 68.3,
+      "mean_rmse_m": 0.04538571419314753
+    }
+  },
+  "runs": [
+    {
+      "scenario": "straight",
+      "reached": true,
+      "reason": "reached",
+      "duration_s": 3.9000000000000004,
+      "rmse_m": 1.4907970759903954e-17,
+      "max_error_m": 5.551115123125783e-17
+    },
+    {
+      "scenario": "turn",
+      "reached": true,
+      "reason": "reached",
+      "duration_s": 16.5,
+      "rmse_m": 0.030980947971967435,
+      "max_error_m": 0.0749061545938261
+    },
+    {
+      "scenario": "blocked_detour",
+      "reached": true,
+      "reason": "reached",
+      "duration_s": 68.3,
+      "rmse_m": 0.04538571419314753,
+      "max_error_m": 0.14350003815967938
+    }
+  ]
+}

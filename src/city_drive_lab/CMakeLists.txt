@@ -16,11 +16,12 @@ target_link_libraries(city_bicycle ${GAZEBO_LIBRARIES})
 ament_target_dependencies(city_bicycle gazebo_ros rclcpp geometry_msgs nav_msgs tf2_ros)
 ament_python_install_package(city_drive_lab)
 install(TARGETS city_bicycle LIBRARY DESTINATION lib)
-install(PROGRAMS scripts/city_navigator DESTINATION lib/${PROJECT_NAME})
-install(DIRECTORY launch worlds models DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/city_navigator scripts/city_visualizer scripts/city_benchmark
+  DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch worlds models rviz config DESTINATION share/${PROJECT_NAME})
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
-  ament_add_pytest_test(routing test/test_routing.py
+  ament_add_pytest_test(unit_tests test
     APPEND_ENV PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR})
 endif()
 ament_package()
